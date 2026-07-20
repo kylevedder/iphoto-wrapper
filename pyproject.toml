@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iphoto-wrapper"
+version = "0.1.0"
+description = "Typed read-only Python access to Apple Photos metadata and originals"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "iphoto-wrapper contributors"}]
+keywords = ["apple-photos", "icloud", "macos", "photos"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+dependencies = [
+    "osxphotos>=0.76,<0.77",
+]
+
+[project.urls]
+Homepage = "https://github.com/kylevedder/iphoto-wrapper"
+Repository = "https://github.com/kylevedder/iphoto-wrapper"
+Issues = "https://github.com/kylevedder/iphoto-wrapper/issues"
+Source = "https://github.com/kylevedder/iphoto-wrapper"
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2",
+    "mypy>=1.15",
+    "pytest>=8.0",
+    "twine>=5.0",
+]
+
+[project.scripts]
+iphoto = "iphoto_wrapper.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+iphoto_wrapper = ["py.typed"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+markers = [
+    "integration: reads the live Apple Photos library",
+    "cloud: may download an iCloud original and write Photos cache state",
+]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["osxphotos", "osxphotos.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
