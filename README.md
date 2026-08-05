@@ -60,3 +60,20 @@ Set `IPHOTO_WRAPPER_TEST_UUID` to exercise lookup and local materialization for
 an explicitly selected asset. A real iCloud download additionally requires
 both `IPHOTO_WRAPPER_ALLOW_CLOUD_DOWNLOAD=1` and
 `IPHOTO_WRAPPER_CLOUD_UUID`; normal test and CI runs never download originals.
+
+## Codex skill
+
+The reusable `search-photos` skill lives under `skills/` in this repository.
+Link it into Codex's global skill directory with:
+
+```bash
+./scripts/setup_skill_symlinks.sh
+```
+
+The setup is idempotent. An existing `search-photos` path is moved to
+`$CODEX_HOME/skill-backups/` (or `~/.codex/skill-backups/`) before the symlink
+is created. Verify the installation without changing it with:
+
+```bash
+./scripts/setup_skill_symlinks.sh --check
+```

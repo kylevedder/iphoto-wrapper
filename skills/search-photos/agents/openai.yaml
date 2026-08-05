@@ -1,0 +1,4 @@
+interface:
+  display_name: "Search Apple Photos"
+  short_description: "Search metadata and retrieve Photos originals"
+  default_prompt: "Use $search-photos to find Apple Photos assets and retrieve an original only when needed."
